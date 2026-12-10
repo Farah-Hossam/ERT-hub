@@ -8,7 +8,7 @@ import type {
 
 // Fetch each task together with its assignees' names
 const TASK_SELECT =
-  "*, assignee:profiles!assignee_id(id, full_name), team:teams(id, name, color), task_assignees(profile:profiles(id, full_name))";
+  "*, assignee:profiles!assignee_id(id, full_name), team:teams(id, name, color), project:projects(id, name), task_assignees(profile:profiles(id, full_name))";
 
 type TaskRow = Omit<Task, "assignees"> & {
   task_assignees: { profile: { id: string; full_name: string } | null }[] | null;
@@ -46,6 +46,7 @@ export async function createTask(input: TaskFormData): Promise<void> {
       priority: input.priority,
       assignee_id: assigneeIds[0] ?? null,
       team_id: input.team_id || null,
+      project_id: input.project_id || null,
       start_date: input.start_date || null,
       due_date: input.due_date || null,
     })

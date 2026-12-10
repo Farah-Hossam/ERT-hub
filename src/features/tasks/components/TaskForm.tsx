@@ -19,6 +19,7 @@ const emptyForm: TaskFormData = {
   priority: "medium",
   assignee_ids: [],
   team_id: "",
+  project_id: "",
   start_date: "",
   due_date: "",
 };
@@ -31,6 +32,7 @@ interface TaskFormProps {
   members: TaskMember[];
   teams: Team[]; // the teams this person can create tasks for
   teamRequired: boolean;
+  projects: { id: string; name: string }[]; // projects a task can be added to
   onSubmit: (data: TaskFormData) => Promise<void>;
   onCancel: () => void;
 }
@@ -39,6 +41,7 @@ export function TaskForm({
   members,
   teams,
   teamRequired,
+  projects,
   onSubmit,
   onCancel,
 }: TaskFormProps) {
@@ -133,6 +136,14 @@ export function TaskForm({
           }
         />
       </div>
+
+      <Select
+        label="Project"
+        placeholder="No project"
+        options={projects.map((p) => ({ value: p.id, label: p.name }))}
+        value={form.project_id}
+        onChange={(e) => update("project_id", e.target.value)}
+      />
 
       <div className="flex flex-col gap-1.5">
         <span className="text-sm font-medium">

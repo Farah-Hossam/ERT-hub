@@ -34,7 +34,7 @@ begin
 
   -- Role
   v_role := case r."position"
-    when 'Chairperson' then 'leadership'
+    when 'Chairperson' then 'operations'
     when 'Treasurer' then 'leadership'
     when 'Head of Technical Departments' then 'department_head'
     when 'Head of Operations and Logistics' then 'operations'
@@ -116,6 +116,8 @@ begin
   return new;
 end;
 $$;
+
+drop trigger if exists apply_roster_on_profile_insert on public.profiles;
 
 create trigger apply_roster_on_profile_insert
   after insert on public.profiles

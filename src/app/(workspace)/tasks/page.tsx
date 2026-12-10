@@ -5,6 +5,7 @@ import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Modal } from "@/components/ui/Modal";
+import { useProjects } from "@/features/projects/hooks/useProjects";
 import { useTeams } from "@/features/team/hooks/useTeams";
 import { TaskBoard } from "@/features/tasks/components/TaskBoard";
 import { TaskCard } from "@/features/tasks/components/TaskCard";
@@ -29,6 +30,15 @@ import {
 export default function TasksPage() {
   const { tasks, loading, error, addTask, changeTask, removeTask } = useTasks();  const { profile, memberships } = useCurrentUser();
   const { teams } = useTeams();
+  const { projects } = useProjects();
+  // Finished and archived projects are not offered for new tasks
+  const openProjects = useMemo(
+    () =>
+      projects
+        .filter((p) => ["planned", "active", "on_hold"].includes(p.status))
+        .map((p) => ({ id: p.id, name: p.name })),
+    [projects]
+  );
   const { filters, setFilter, reset, filtered, isFiltering } = useTaskFilters(tasks);
   const [view, setView] = useState<TaskView>("cards");
   const [createOpen, setCreateOpen] = useState(false);
@@ -143,6 +153,7 @@ export default function TasksPage() {
           members={members}
           teams={creatableTeams}
           teamRequired={!isAdminOrOperations(profile)}
+          projects={openProjects}
           onCancel={() => setCreateOpen(false)}
           onSubmit={async (data) => {
             await addTask(data);

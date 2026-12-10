@@ -52,5 +52,4 @@ export function useTasks() {
     },
     [refresh]
   );
-  return { tasks, loading, error, refresh, addTask, changeTask, removeTask };
-}
+  return { tasks, loading, error, refresh, addTask, changeTask, removeTask };}

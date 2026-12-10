@@ -20,6 +20,7 @@ export interface Task {
   created_by: string;
   department_id: string | null;
   team_id: string | null;
+  project_id: string | null;
   start_date: string | null;
   due_date: string | null;
   progress: number;
@@ -29,6 +30,7 @@ export interface Task {
   // Everyone the task is assigned to
   assignees: { id: string; full_name: string }[];
   team: { id: string; name: string; color: string } | null;
+  project: { id: string; name: string } | null;
 }
 
 // What the "New task" form collects (all values are text from form fields)
@@ -38,6 +40,7 @@ export interface TaskFormData {
   priority: TaskPriority;
   assignee_ids: string[];
   team_id: string;
+  project_id: string;
   start_date: string;
   due_date: string;
 }
